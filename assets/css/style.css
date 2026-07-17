@@ -1,0 +1,72 @@
+/* ==========================================================================
+   AURORA THEME — MASTER STYLESHEET
+   This is the ONLY custom stylesheet linked from HTML. It imports every
+   layer in the correct cascade order. Page-specific overrides (Iterations
+   6-9) live in assets/css/pages/[page-name].css and are linked additionally,
+   only on the page that needs them, after this file.
+
+   Full load order in <head>:
+     1. Google Fonts (preload + stylesheet)
+     2. Bootstrap 5.3.7 (CDN, mechanics only)
+     3. Swiper CSS (CDN)
+     4. style.css  <-- this file
+     5. assets/css/pages/[page].css (only on pages that need it)
+   ========================================================================== */
+
+@import url("variables.css");     /* 1. Design tokens — must load first   */
+@import url("reset.css");         /* 2. Neutralize Bootstrap + browser CSS */
+@import url("bootstrap-custom.css"); /* 3. Remap Bootstrap to our tokens   */
+@import url("typography.css");    /* 4. Type scale & text utilities        */
+@import url("layout.css");        /* 5. Containers, sections, grid helpers */
+@import url("utilities.css");     /* 6. Custom utility classes             */
+@import url("animations.css");    /* 7. Keyframes & motion helper classes  */
+@import url("components.css");    /* 8. Reusable components (Iteration 2)  */
+@import url("sections.css");      /* 9. Composed page sections (Iter. 4-5) */
+
+/* ==========================================================================
+   ROOT-LEVEL PAGE SCAFFOLDING
+   Anything global that doesn't belong in a single-purpose file above.
+   ========================================================================== */
+
+#page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+/* Lenis requires the scroll container to not also be scrolled natively by
+   the browser on the same axis; html/body keep native scroll as the actual
+   scrollbar owner while Lenis intercepts and smooths the wheel/touch input
+   (see app.js for the Lenis init options that match this setup). */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Global logo mark sizing so header/footer/mobile-menu stay in lockstep
+   without repeating dimensions in three places later. */
+.brand-mark {
+  height: 32px;
+  width: auto;
+}
+
+/* Print stylesheet baseline — refined further once real pages exist. */
+@media print {
+  .no-print,
+  header,
+  footer,
+  .back-to-top,
+  .cookie-banner {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+}

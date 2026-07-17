@@ -1,0 +1,198 @@
+/* ==========================================================================
+   AURORA THEME — BOOTSTRAP CUSTOMIZATION LAYER
+   Load order: bootstrap.min.css → reset.css → bootstrap-custom.css → ...
+   Bootstrap is used strictly as a mechanical toolkit here: the 12-col grid,
+   responsive containers/utilities, and the Offcanvas / Modal / Dropdown /
+   Collapse JS behaviors. Nothing from Bootstrap's default visual theme
+   (colors, shadows, radii, component skins) should reach the page.
+
+   Strategy:
+   1. Remap Bootstrap's own CSS custom properties (--bs-*) to our tokens,
+      so any Bootstrap-internal calc() or fallback still resolves to our
+      palette instead of Bootstrap Blue.
+   2. Strip/neutralize the default visual skin on components we are going
+      to fully rebuild in Iteration 2 (buttons, cards, alerts, badges,
+      forms, tables) so nothing "Bootstrap-looking" flashes before the
+      component CSS loads.
+   ========================================================================== */
+
+/* --- 1. Remap Bootstrap's root variables -------------------------------- */
+:root {
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 76, 58, 227;
+  --bs-secondary: var(--color-secondary);
+  --bs-success: var(--color-success);
+  --bs-danger: var(--color-danger);
+  --bs-warning: var(--color-warning);
+  --bs-info: var(--color-info);
+
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--fs-body);
+  --bs-body-line-height: var(--lh-body);
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-bg);
+
+  --bs-border-color: var(--color-border);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-sm: var(--radius-xs);
+  --bs-border-radius-lg: var(--radius-md);
+  --bs-border-radius-xl: var(--radius-lg);
+  --bs-border-radius-2xl: var(--radius-xl);
+  --bs-border-radius-pill: var(--radius-pill);
+
+  --bs-link-color: var(--color-link);
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-link-decoration: none;
+
+  --bs-emphasis-color: var(--color-heading);
+  --bs-secondary-color: var(--color-text-muted);
+
+  --bs-box-shadow: var(--shadow-md);
+  --bs-box-shadow-sm: var(--shadow-sm);
+  --bs-box-shadow-lg: var(--shadow-lg);
+
+  --bs-gutter-x: 1.5rem;
+}
+
+/* --- 2. Grid & containers: keep the mechanics, drop nothing ------------- */
+.container,
+.container-fluid,
+.container-sm, .container-md, .container-lg, .container-xl, .container-xxl {
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+/* --- 3. Neutralize default component skins (rebuilt in Iteration 2) ---- */
+.btn {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  box-shadow: none;
+}
+.btn:focus { box-shadow: none; }
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.alert {
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.badge {
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-xs);
+}
+
+.dropdown-menu {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+}
+
+.dropdown-item {
+  border-radius: var(--radius-xs);
+  color: var(--color-text);
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.modal-content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.offcanvas {
+  background-color: var(--color-surface);
+  border: none;
+  box-shadow: var(--shadow-xl);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  padding: 0.75rem 1rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.form-check-input:focus {
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+.table {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  --bs-table-bg: transparent;
+}
+
+.nav-link {
+  color: var(--color-text);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.accordion-button {
+  background-color: var(--color-surface);
+  color: var(--color-heading);
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none;
+}
+.accordion-button:not(.collapsed) {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+.accordion-button:focus { box-shadow: 0 0 0 3px var(--color-primary-subtle); }
+.accordion-item {
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.progress {
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-pill);
+}
+.progress-bar {
+  background: var(--gradient-aurora);
+}
+
+.toast {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+}
+
+/* --- 4. Utility polish: our focus ring beats Bootstrap's blue glow ------ */
+.form-control:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

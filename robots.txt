@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+Disallow: /thank-you.html
+Disallow: /success.html
+Disallow: /404.html
+Disallow: /500.html
+Disallow: /maintenance.html
+Disallow: /coming-soon.html
+
+Sitemap: https://example.com/sitemap.xml

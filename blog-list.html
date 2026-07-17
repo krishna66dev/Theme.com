@@ -1,0 +1,492 @@
+<!--
+  AURORA THEME — HTML BOILERPLATE
+  This is not a page. It is the base template every real page (index.html,
+  about.html, blog-details.html, etc., built in Iterations 6-9) starts from.
+  Copy this file, rename it, then replace the content inside <main> and the
+  per-page <title>/meta values.
+
+  Placeholders to replace per page:
+    Blog — List View          - e.g. "About Us"
+    Browse Aurora blog articles in a list layout with categories, recent posts, and tags.    - 150-160 char meta description
+    https://example.com/blog-list.html            - canonical absolute URL
+    assets/images/og-image.jpg        - 1200x630 social share image
+-->
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- ============================ PRIMARY SEO ============================ -->
+  <title>Blog — List View · Aurora</title>
+  <meta name="description" content="Browse Aurora blog articles in a list layout with categories, recent posts, and tags." />
+  <link rel="canonical" href="https://example.com/blog-list.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#4C3AE3" />
+
+  <!-- ============================ OPEN GRAPH ============================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog — List View · Aurora" />
+  <meta property="og:description" content="Browse Aurora blog articles in a list layout with categories, recent posts, and tags." />
+  <meta property="og:url" content="https://example.com/blog-list.html" />
+  <meta property="og:image" content="assets/images/og-image.jpg" />
+  <meta property="og:site_name" content="Aurora" />
+
+  <!-- ============================ TWITTER CARD =========================== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog — List View · Aurora" />
+  <meta name="twitter:description" content="Browse Aurora blog articles in a list layout with categories, recent posts, and tags." />
+  <meta name="twitter:image" content="assets/images/og-image.jpg" />
+
+  <!-- ============================ FAVICONS =============================== -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ============================ PRECONNECT ============================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://unpkg.com" />
+
+  <!-- ============================ FONTS =================================== -->
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+
+  <!-- ============================ VENDOR CSS =============================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- ============================ THEME CSS ================================ -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Optional per-page stylesheet, only on pages that need one:
+  <link rel="stylesheet" href="assets/css/pages/{{page-name}}.css" /> -->
+
+  <!-- ============================ STRUCTURED DATA ==========================
+       Add page-specific JSON-LD here (Organization / BreadcrumbList / Article
+       / FAQPage etc.) once real page content exists — Iterations 6-9. -->
+
+  <!-- Sets html.no-js -> html (no class) the instant JS is confirmed running,
+       so no-js/has-js CSS branches (progressive enhancement) work reliably. -->
+  <script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================ SCROLL PROGRESS =========================== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============================ HEADER ====================================
+       Use `site-header--solid` for inner pages, `site-header--transparent`
+       for pages with a full-bleed hero right underneath (Iteration 4). -->
+  <header class="site-header site-header--transparent">
+    <div class="container-t container-t-xl">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__brand">
+          <span class="text-gradient">Aurora</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <div class="site-nav__item">
+            <a href="index.html" class="site-nav__link">Home</a>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link" aria-expanded="false" aria-haspopup="true">
+              Company
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="site-nav__dropdown" role="menu">
+              <a href="about.html" class="site-nav__dropdown-link" role="menuitem">About Us</a>
+              <a href="team.html" class="site-nav__dropdown-link" role="menuitem">Our Team</a>
+              <a href="careers.html" class="site-nav__dropdown-link" role="menuitem">Careers</a>
+              <a href="testimonials.html" class="site-nav__dropdown-link" role="menuitem">Testimonials</a>
+              <a href="partners.html" class="site-nav__dropdown-link" role="menuitem">Partners</a>
+              <a href="clients.html" class="site-nav__dropdown-link" role="menuitem">Clients</a>
+            </div>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link is-active" aria-expanded="false" aria-haspopup="true">
+              Services
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="mega-menu" role="menu">
+              <div>
+                <div class="mega-menu__column-title">Solutions</div>
+                <div class="mega-menu__links">
+                  <a href="services.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-diagram-3"></i></span> All Services
+                  </a>
+                  <a href="industries.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-building"></i></span> Industries
+                  </a>
+                  <a href="solutions.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-puzzle"></i></span> Solutions
+                  </a>
+                  <a href="case-studies.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-graph-up-arrow"></i></span> Case Studies
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Homepages</div>
+                <div class="mega-menu__links">
+                  <a href="index.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-buildings"></i></span> Corporate
+                  </a>
+                  <a href="index-saas.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-clouds"></i></span> SaaS
+                  </a>
+                  <a href="index-agency.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-palette"></i></span> Agency
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Resources</div>
+                <div class="mega-menu__links">
+                  <a href="blog.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-journal-text"></i></span> Blog
+                  </a>
+                  <a href="faq.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-question-circle"></i></span> FAQ
+                  </a>
+                  <a href="pricing.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-tag"></i></span> Pricing
+                  </a>
+                </div>
+              </div>
+              <div class="mega-menu__promo">
+                <div class="mega-menu__promo-title">Book a free consult</div>
+                <p class="mega-menu__promo-text">30 minutes with our solutions team, no commitment.</p>
+                <a href="book-appointment.html" class="btn-t btn-t--white btn-t--sm">Schedule now</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="portfolio.html" class="site-nav__link">Portfolio</a>
+          <a href="pricing.html" class="site-nav__link">Pricing</a>
+          <a href="contact.html" class="site-nav__link">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="btn-icon" data-search-open aria-label="Open search">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="login.html" class="site-nav__link site-header__cta">Log In</a>
+          <a href="contact.html" class="btn-t btn-t--gradient site-header__cta">Get Started</a>
+          <button class="mobile-nav-trigger" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu" aria-controls="mobileNav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ MOBILE OFFCANVAS NAV ======================= -->
+  <div class="offcanvas offcanvas-end drawer-t" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <span class="site-header__brand" id="mobileNavLabel"><span class="text-gradient">Aurora</span></span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="mobile-nav" aria-label="Mobile">
+        <div class="mobile-nav__list">
+          <a href="index.html" class="mobile-nav__link">Home</a>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavCompany" aria-expanded="false">
+            Company
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavCompany">
+            <a href="about.html">About Us</a>
+            <a href="team.html">Our Team</a>
+            <a href="careers.html">Careers</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="partners.html">Partners</a>
+            <a href="clients.html">Clients</a>
+          </div>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavServices" aria-expanded="false">
+            Services
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavServices">
+            <a href="services.html">All Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="case-studies.html">Case Studies</a>
+          </div>
+
+          <a href="portfolio.html" class="mobile-nav__link">Portfolio</a>
+          <a href="pricing.html" class="mobile-nav__link">Pricing</a>
+          <a href="contact.html" class="mobile-nav__link">Contact</a>
+        </div>
+      </nav>
+
+      <div class="mobile-nav__footer">
+        <a href="contact.html" class="btn-t btn-t--gradient btn-t--block">Get Started</a>
+        <a href="login.html" class="btn-t btn-t--outline btn-t--block">Log In</a>
+        <div class="mobile-nav__theme-row">
+          <span>Dark mode</span>
+          <label class="switch-t">
+            <input type="checkbox" data-theme-toggle />
+            <span class="switch-t__track"></span>
+          </label>
+        </div>
+        <ul class="social-icons-t">
+          <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+          <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ SEARCH POPUP ================================ -->
+  <div class="search-popup" id="searchPopup">
+    <button class="search-popup__close btn-icon" data-search-close aria-label="Close search">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="search-popup__panel">
+      <div class="search-popup__field">
+        <i class="bi bi-search search-popup__icon"></i>
+        <input type="search" placeholder="Search pages, services, articles..." aria-label="Search" />
+      </div>
+      <p class="search-popup__hint">Press <kbd>Esc</kbd> to close · <kbd>Ctrl</kbd>+<kbd>K</kbd> to reopen anytime</p>
+    </div>
+  </div>
+
+  <div id="page-wrapper">
+    <div class="header-spacer"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="page-banner">
+        <div class="container-t container-t-lg">
+          <span class="text-eyebrow" style="justify-content:center; color:var(--aurora-teal-300);">Resources</span>
+          <h1 class="page-banner__title">Blog — List View</h1>
+          <nav class="breadcrumb-t" aria-label="Breadcrumb">
+            <span class="breadcrumb-t__item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-t__sep"><i class="bi bi-chevron-right"></i></span>
+            <span class="breadcrumb-t__item"><a href="blog.html">Blog</a></span>
+            <span class="breadcrumb-t__sep"><i class="bi bi-chevron-right"></i></span>
+            <span class="breadcrumb-t__item" aria-current="page">List View</span>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="row g-6" style="--bs-gutter-x: 3rem;">
+            <div class="col-12 col-lg-8">
+              <div data-animate="fade-up">
+                <a href="blog-details.html" class="blog-list-item" style="text-decoration:none;color:inherit;">
+                  <div class="blog-list-item__media"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=600&amp;q=80" alt="Dark mode UI on a laptop screen"></div>
+                  <div class="blog-list-item__body">
+                    <span class="badge-t badge-t--soft-primary" style="align-self:flex-start;">Design</span>
+                    <h3 class="blog-list-item__title">Designing dark mode that doesn't feel bolted on</h3>
+                    <p class="blog-list-item__excerpt">The token architecture behind a dark theme that ships on day one, not as an afterthought — and the mistakes we made building it.</p>
+                    <div class="blog-card__meta"><span class="avatar avatar--xs">SL</span><span>Sara Lindqvist</span><span class="blog-card__meta-item"><i class="bi bi-calendar3"></i> Jun 2, 2026</span><span class="blog-card__meta-item"><i class="bi bi-clock"></i> 6 min read</span></div>
+                  </div>
+                </a>
+                <a href="blog-details.html" class="blog-list-item" style="text-decoration:none;color:inherit;">
+                  <div class="blog-list-item__media"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&amp;q=80" alt="Server room infrastructure"></div>
+                  <div class="blog-list-item__body">
+                    <span class="badge-t badge-t--soft-primary" style="align-self:flex-start;">Engineering</span>
+                    <h3 class="blog-list-item__title">Zero-downtime migrations: lessons from three legacy systems</h3>
+                    <p class="blog-list-item__excerpt">What actually breaks during a live migration, and how we plan around it before the first line of code moves.</p>
+                    <div class="blog-card__meta"><span class="avatar avatar--xs">DT</span><span>Daniel Torres</span><span class="blog-card__meta-item"><i class="bi bi-calendar3"></i> May 12, 2026</span><span class="blog-card__meta-item"><i class="bi bi-clock"></i> 10 min read</span></div>
+                  </div>
+                </a>
+                <a href="blog-details.html" class="blog-list-item" style="text-decoration:none;color:inherit;">
+                  <div class="blog-list-item__media"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&amp;q=80" alt="Marketing analytics dashboard"></div>
+                  <div class="blog-list-item__body">
+                    <span class="badge-t badge-t--soft-primary" style="align-self:flex-start;">Marketing</span>
+                    <h3 class="blog-list-item__title">What we learned cutting client CAC in half</h3>
+                    <p class="blog-list-item__excerpt">The three channel changes that moved the number most, and the one we abandoned after two months.</p>
+                    <div class="blog-card__meta"><span class="avatar avatar--xs">MP</span><span>Maya Patel</span><span class="blog-card__meta-item"><i class="bi bi-calendar3"></i> Apr 15, 2026</span><span class="blog-card__meta-item"><i class="bi bi-clock"></i> 5 min read</span></div>
+                  </div>
+                </a>
+                <a href="blog-details.html" class="blog-list-item" style="text-decoration:none;color:inherit;">
+                  <div class="blog-list-item__media"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&amp;q=80" alt="Team meeting around a table"></div>
+                  <div class="blog-list-item__body">
+                    <span class="badge-t badge-t--soft-primary" style="align-self:flex-start;">Business</span>
+                    <h3 class="blog-list-item__title">A founder's guide to picking your first enterprise clients</h3>
+                    <p class="blog-list-item__excerpt">Not every logo is worth chasing. Here's the checklist we use before saying yes.</p>
+                    <div class="blog-card__meta"><span class="avatar avatar--xs">MP</span><span>Maya Patel</span><span class="blog-card__meta-item"><i class="bi bi-calendar3"></i> Mar 30, 2026</span><span class="blog-card__meta-item"><i class="bi bi-clock"></i> 9 min read</span></div>
+                  </div>
+                </a>
+              </div>
+
+              <nav aria-label="Blog pagination" style="margin-top:var(--space-8); display:flex; justify-content:center;">
+                <ul class="pagination-t">
+                  <li><a href="#" class="pagination-t__link pagination-t__link--nav is-disabled"><i class="bi bi-chevron-left"></i></a></li>
+                  <li><a href="#" class="pagination-t__link is-active">1</a></li>
+                  <li><a href="#" class="pagination-t__link">2</a></li>
+                  <li><a href="#" class="pagination-t__link pagination-t__link--nav"><i class="bi bi-chevron-right"></i></a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <aside class="blog-sidebar" data-animate="fade-in" data-animate-delay="0.1">
+                <div class="widget widget--search">
+                  <div class="widget__title">Search</div>
+                  <div class="search-bar-t"><i class="bi bi-search search-bar-t__icon"></i><input type="search" class="form-control" placeholder="Search articles..."></div>
+                </div>
+                <div class="widget">
+                  <div class="widget__title">Categories</div>
+                  <div class="widget__category-list">
+                    <a href="categories.html" class="widget__category-link">Design <span class="widget__category-count">8</span></a>
+                    <a href="categories.html" class="widget__category-link">Engineering <span class="widget__category-count">12</span></a>
+                    <a href="categories.html" class="widget__category-link">Business <span class="widget__category-count">6</span></a>
+                    <a href="categories.html" class="widget__category-link">Marketing <span class="widget__category-count">5</span></a>
+                  </div>
+                </div>
+                <div class="widget">
+                  <div class="widget__title">Recent Posts</div>
+                  <div class="widget__post-list">
+                    <div class="widget__post"><div class="widget__post-thumb"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=150&amp;q=80" alt="Design system component library"></div><div><div class="widget__post-title"><a href="blog-details.html">Why we rebuilt our design system from scratch</a></div><div class="widget__post-date">May 20, 2026</div></div></div>
+                    <div class="widget__post"><div class="widget__post-thumb"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=150&amp;q=80" alt="Developer reviewing code"></div><div><div class="widget__post-title"><a href="blog-details.html">The real cost of technical debt</a></div><div class="widget__post-date">Apr 28, 2026</div></div></div>
+                    <div class="widget__post"><div class="widget__post-thumb"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=150&amp;q=80" alt="Team working in a studio"></div><div><div class="widget__post-title"><a href="blog-details.html">Running two-week sprints with a demo every time</a></div><div class="widget__post-date">Mar 2, 2026</div></div></div>
+                  </div>
+                </div>
+                <div class="widget">
+                  <div class="widget__title">Tags</div>
+                  <div class="widget__tag-cloud">
+                    <a href="#" class="badge-t badge-t--outline">Design Systems</a>
+                    <a href="#" class="badge-t badge-t--outline">Dark Mode</a>
+                    <a href="#" class="badge-t badge-t--outline">DevOps</a>
+                    <a href="#" class="badge-t badge-t--outline">Growth</a>
+                    <a href="#" class="badge-t badge-t--outline">Accessibility</a>
+                    <a href="#" class="badge-t badge-t--outline">Process</a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+</main>
+
+    <!-- ============================ FOOTER ==================================== -->
+    <footer class="site-footer">
+      <div class="container-t container-t-xl">
+        <div class="site-footer__top">
+          <div class="site-footer__brand-col">
+            <span class="site-footer__brand">Aurora</span>
+            <p class="site-footer__about">
+              A premium, multi-purpose website theme for corporate, SaaS,
+              startup, and agency teams who want a polished web presence
+              without starting from a blank canvas.
+            </p>
+            <ul class="social-icons-t">
+              <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+              <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+              <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+              <li><a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+            </ul>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Quick Links</div>
+            <div class="footer-widget-t__links">
+              <a href="about.html">About Us</a>
+              <a href="services.html">Services</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="pricing.html">Pricing</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Resources</div>
+            <div class="footer-widget-t__links">
+              <a href="blog.html">Blog</a>
+              <a href="faq.html">FAQ</a>
+              <a href="case-studies.html">Case Studies</a>
+              <a href="careers.html">Careers</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div class="site-footer__newsletter-col">
+            <div class="footer-widget-t__title">Stay in the loop</div>
+            <p class="site-footer__about" style="margin-bottom: var(--space-4);">
+              Product updates and articles, at most twice a month.
+            </p>
+            <form class="newsletter-form-t" data-validate>
+              <input type="email" name="email" placeholder="you@company.com" data-rules="required|email" aria-label="Email address" />
+              <button type="submit" class="btn-t btn-t--gradient">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="footerYear"></span> Aurora. All rights reserved.</span>
+          <div class="site-footer__legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms &amp; Conditions</a>
+            <a href="cookie-policy.html">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================ GLOBAL OVERLAYS ============================= -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <div class="cookie-banner-t" id="cookieBanner">
+    <div class="cookie-banner-t__title">We use cookies</div>
+    <p class="cookie-banner-t__text">
+      We use cookies to improve your experience. Read our
+      <a href="cookie-policy.html" class="link-underline">Cookie Policy</a>.
+    </p>
+    <div class="cookie-banner-t__actions">
+      <button class="btn-t btn-t--primary btn-t--sm" data-cookie-accept>Accept</button>
+      <button class="btn-t btn-t--outline btn-t--sm" data-cookie-decline>Decline</button>
+    </div>
+  </div>
+
+  <!-- ============================ VENDOR JS (defer, in dependency order) === -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <!-- ============================ THEME JS (defer, dependency order) ======= -->
+  <script src="assets/js/utilities.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+
+  <!-- Lucide icons: render any <i data-lucide="..."></i> markup once the
+       library script has executed. -->
+  <script>
+    window.addEventListener("load", function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

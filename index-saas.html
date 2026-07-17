@@ -1,0 +1,574 @@
+<!--
+  AURORA THEME — HTML BOILERPLATE
+  This is not a page. It is the base template every real page (index.html,
+  about.html, blog-details.html, etc., built in Iterations 6-9) starts from.
+  Copy this file, rename it, then replace the content inside <main> and the
+  per-page <title>/meta values.
+
+  Placeholders to replace per page:
+    Aurora for SaaS Teams          - e.g. "About Us"
+    See how SaaS teams use Aurora to launch a fast, polished product marketing site with pricing, demos, and onboarding built in.    - 150-160 char meta description
+    https://example.com/index-saas.html            - canonical absolute URL
+    assets/images/og-image.jpg        - 1200x630 social share image
+-->
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- ============================ PRIMARY SEO ============================ -->
+  <title>Aurora for SaaS Teams · Aurora</title>
+  <meta name="description" content="See how SaaS teams use Aurora to launch a fast, polished product marketing site with pricing, demos, and onboarding built in." />
+  <link rel="canonical" href="https://example.com/index-saas.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#4C3AE3" />
+
+  <!-- ============================ OPEN GRAPH ============================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aurora for SaaS Teams · Aurora" />
+  <meta property="og:description" content="See how SaaS teams use Aurora to launch a fast, polished product marketing site with pricing, demos, and onboarding built in." />
+  <meta property="og:url" content="https://example.com/index-saas.html" />
+  <meta property="og:image" content="assets/images/og-image.jpg" />
+  <meta property="og:site_name" content="Aurora" />
+
+  <!-- ============================ TWITTER CARD =========================== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aurora for SaaS Teams · Aurora" />
+  <meta name="twitter:description" content="See how SaaS teams use Aurora to launch a fast, polished product marketing site with pricing, demos, and onboarding built in." />
+  <meta name="twitter:image" content="assets/images/og-image.jpg" />
+
+  <!-- ============================ FAVICONS =============================== -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ============================ PRECONNECT ============================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://unpkg.com" />
+
+  <!-- ============================ FONTS =================================== -->
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+
+  <!-- ============================ VENDOR CSS =============================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- ============================ THEME CSS ================================ -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Optional per-page stylesheet, only on pages that need one:
+  <link rel="stylesheet" href="assets/css/pages/{{page-name}}.css" /> -->
+
+  <!-- ============================ STRUCTURED DATA ==========================
+       Add page-specific JSON-LD here (Organization / BreadcrumbList / Article
+       / FAQPage etc.) once real page content exists — Iterations 6-9. -->
+
+  <!-- Sets html.no-js -> html (no class) the instant JS is confirmed running,
+       so no-js/has-js CSS branches (progressive enhancement) work reliably. -->
+  <script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================ SCROLL PROGRESS =========================== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============================ HEADER ====================================
+       Use `site-header--solid` for inner pages, `site-header--transparent`
+       for pages with a full-bleed hero right underneath (Iteration 4). -->
+  <header class="site-header site-header--solid">
+    <div class="container-t container-t-xl">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__brand">
+          <span class="text-gradient">Aurora</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <div class="site-nav__item">
+            <a href="index.html" class="site-nav__link is-active">Home</a>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link" aria-expanded="false" aria-haspopup="true">
+              Company
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="site-nav__dropdown" role="menu">
+              <a href="about.html" class="site-nav__dropdown-link" role="menuitem">About Us</a>
+              <a href="team.html" class="site-nav__dropdown-link" role="menuitem">Our Team</a>
+              <a href="careers.html" class="site-nav__dropdown-link" role="menuitem">Careers</a>
+              <a href="testimonials.html" class="site-nav__dropdown-link" role="menuitem">Testimonials</a>
+            </div>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link" aria-expanded="false" aria-haspopup="true">
+              Services
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="mega-menu" role="menu">
+              <div>
+                <div class="mega-menu__column-title">Solutions</div>
+                <div class="mega-menu__links">
+                  <a href="services.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-diagram-3"></i></span> All Services
+                  </a>
+                  <a href="industries.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-building"></i></span> Industries
+                  </a>
+                  <a href="case-studies.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-graph-up-arrow"></i></span> Case Studies
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Homepages</div>
+                <div class="mega-menu__links">
+                  <a href="index.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-buildings"></i></span> Corporate
+                  </a>
+                  <a href="index-saas.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-clouds"></i></span> SaaS
+                  </a>
+                  <a href="index-agency.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-palette"></i></span> Agency
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Resources</div>
+                <div class="mega-menu__links">
+                  <a href="blog.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-journal-text"></i></span> Blog
+                  </a>
+                  <a href="faq.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-question-circle"></i></span> FAQ
+                  </a>
+                  <a href="pricing.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-tag"></i></span> Pricing
+                  </a>
+                </div>
+              </div>
+              <div class="mega-menu__promo">
+                <div class="mega-menu__promo-title">Book a free consult</div>
+                <p class="mega-menu__promo-text">30 minutes with our solutions team, no commitment.</p>
+                <a href="book-appointment.html" class="btn-t btn-t--white btn-t--sm">Schedule now</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="portfolio.html" class="site-nav__link">Portfolio</a>
+          <a href="pricing.html" class="site-nav__link">Pricing</a>
+          <a href="contact.html" class="site-nav__link">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="btn-icon" data-search-open aria-label="Open search">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="contact.html" class="btn-t btn-t--gradient site-header__cta">Get Started</a>
+          <button class="mobile-nav-trigger" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu" aria-controls="mobileNav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ MOBILE OFFCANVAS NAV ======================= -->
+  <div class="offcanvas offcanvas-end drawer-t" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <span class="site-header__brand" id="mobileNavLabel"><span class="text-gradient">Aurora</span></span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="mobile-nav" aria-label="Mobile">
+        <div class="mobile-nav__list">
+          <a href="index.html" class="mobile-nav__link">Home</a>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavCompany" aria-expanded="false">
+            Company
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavCompany">
+            <a href="about.html">About Us</a>
+            <a href="team.html">Our Team</a>
+            <a href="careers.html">Careers</a>
+            <a href="testimonials.html">Testimonials</a>
+          </div>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavServices" aria-expanded="false">
+            Services
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavServices">
+            <a href="services.html">All Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="case-studies.html">Case Studies</a>
+          </div>
+
+          <a href="portfolio.html" class="mobile-nav__link">Portfolio</a>
+          <a href="pricing.html" class="mobile-nav__link">Pricing</a>
+          <a href="contact.html" class="mobile-nav__link">Contact</a>
+        </div>
+      </nav>
+
+      <div class="mobile-nav__footer">
+        <a href="contact.html" class="btn-t btn-t--gradient btn-t--block">Get Started</a>
+        <div class="mobile-nav__theme-row">
+          <span>Dark mode</span>
+          <label class="switch-t">
+            <input type="checkbox" data-theme-toggle />
+            <span class="switch-t__track"></span>
+          </label>
+        </div>
+        <ul class="social-icons-t">
+          <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+          <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ SEARCH POPUP ================================ -->
+  <div class="search-popup" id="searchPopup">
+    <button class="search-popup__close btn-icon" data-search-close aria-label="Close search">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="search-popup__panel">
+      <div class="search-popup__field">
+        <i class="bi bi-search search-popup__icon"></i>
+        <input type="search" placeholder="Search pages, services, articles..." aria-label="Search" />
+      </div>
+      <p class="search-popup__hint">Press <kbd>Esc</kbd> to close · <kbd>Ctrl</kbd>+<kbd>K</kbd> to reopen anytime</p>
+    </div>
+  </div>
+
+  <div id="page-wrapper">
+    <div class="header-spacer"></div>
+
+    <main id="main-content" tabindex="-1">
+      <!-- HERO — SAAS -->
+      <section class="hero hero--saas">
+        <div class="container-t container-t-xl hero__content">
+          <div class="split">
+            <div data-animate="fade-up">
+              <span class="text-eyebrow hero__eyebrow">Project Management, Reimagined</span>
+              <h1 class="hero__title">One workspace for your<br><span class="text-gradient">entire team's work.</span></h1>
+              <p class="hero__subtitle">Plan, track, and ship — with real-time collaboration your team will actually enjoy using.</p>
+              <div class="hero__actions">
+                <a href="pricing.html" class="btn-t btn-t--gradient btn-t--lg">Start Free Trial</a>
+                <button class="btn-t btn-t--ghost btn-t--lg ripple-surface" data-bs-toggle="modal" data-bs-target="#videoModalDemo" data-video-src="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                  <span class="video-trigger-t" style="width:40px;height:40px;box-shadow:none;background:var(--color-surface-alt);"><i class="bi bi-play-fill"></i></span> Watch Demo
+                </button>
+              </div>
+              <div class="hero__proof-text">Trusted by teams at leading companies worldwide</div>
+            </div>
+            <div class="hero__media-wrap" data-animate="scale-in" data-animate-delay="0.2">
+              <span class="hero__floating-badge"><i class="bi bi-check-circle-fill"></i> Setup in 2 minutes</span>
+              <div class="browser-frame">
+                <div class="browser-frame__bar"><span class="browser-frame__dot"></span><span class="browser-frame__dot"></span><span class="browser-frame__dot"></span></div>
+                <div class="browser-frame__body"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&amp;q=80" alt="Aurora dashboard product screenshot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="modal fade video-modal-t" id="videoModalDemo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-body"><iframe allow="autoplay; encrypted-media" allowfullscreen title="Product demo"></iframe></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTNERS -->
+      <section class="section section--surface-alt section--tight">
+        <div class="container-t container-t-xl">
+          <p class="text-caption text-center" style="text-transform:uppercase;letter-spacing:var(--tracking-wider);margin-bottom:var(--space-6);">Powering teams at</p>
+          <div class="logo-slider-t swiper" data-swiper='{"loop":true,"slidesPerView":2,"spaceBetween":32,"autoplay":{"delay":2000,"disableOnInteraction":false},"breakpoints":{"576":{"slidesPerView":3},"992":{"slidesPerView":5}}}'>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="https://dummyimage.com/140x40/17d7c4/0b0d12&text=VELORA" alt="Velora logo"></div>
+              <div class="swiper-slide"><img src="https://dummyimage.com/140x40/17d7c4/0b0d12&text=ORBITAL" alt="Orbital logo"></div>
+              <div class="swiper-slide"><img src="https://dummyimage.com/140x40/17d7c4/0b0d12&text=CASCADE" alt="Cascade logo"></div>
+              <div class="swiper-slide"><img src="https://dummyimage.com/140x40/17d7c4/0b0d12&text=HALCYON" alt="Halcyon logo"></div>
+              <div class="swiper-slide"><img src="https://dummyimage.com/140x40/17d7c4/0b0d12&text=FIELDSTACK" alt="Fieldstack logo"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="section-header section-header--center" data-animate="fade-up">
+            <span class="text-eyebrow" style="justify-content:center;">Why Teams Switch</span>
+            <h2 class="section-header__title h2">Everything scattered tools can't do together</h2>
+          </div>
+          <div class="features-grid" data-animate="stagger" data-animate-target=".feature-card">
+            <div class="card-t card-t--hover feature-card">
+              <span class="feature-card__icon"><i class="bi bi-lightning-charge"></i></span>
+              <h4 class="feature-card__title">Real-Time Sync</h4>
+              <p class="feature-card__text">Every change appears instantly for every teammate, no refresh needed.</p>
+            </div>
+            <div class="card-t card-t--hover feature-card">
+              <span class="feature-card__icon"><i class="bi bi-diagram-3"></i></span>
+              <h4 class="feature-card__title">100+ Integrations</h4>
+              <p class="feature-card__text">Slack, GitHub, Figma, and the rest of your stack, connected natively.</p>
+            </div>
+            <div class="card-t card-t--hover feature-card">
+              <span class="feature-card__icon"><i class="bi bi-graph-up"></i></span>
+              <h4 class="feature-card__title">Built-In Reporting</h4>
+              <p class="feature-card__text">Burn-down, velocity, and workload charts — no spreadsheet exports.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO SECTION -->
+      <section class="section section--surface-alt">
+        <div class="container-t container-t-xl">
+          <div class="video-section" data-animate="fade-in">
+            <div class="video-section__bg"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&amp;q=80" alt="Team working in a bright studio"></div>
+            <div class="video-section__overlay"></div>
+            <div class="video-section__content">
+              <button class="video-trigger-t" data-bs-toggle="modal" data-bs-target="#videoModalStory" data-video-src="https://www.youtube.com/embed/dQw4w9WgXcQ" aria-label="Play product story video">
+                <i class="bi bi-play-fill"></i>
+              </button>
+              <h3 class="video-section__title">See a 90-second product tour</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="modal fade video-modal-t" id="videoModalStory" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-body"><iframe allow="autoplay; encrypted-media" allowfullscreen title="Product tour"></iframe></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICING -->
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="section-header section-header--center" data-animate="fade-up">
+            <span class="text-eyebrow" style="justify-content:center;">Pricing</span>
+            <h2 class="section-header__title h2">Simple plans that scale with you</h2>
+            <p class="section-header__text">No hidden fees. Cancel anytime.</p>
+          </div>
+          <div class="d-flex justify-content-center" style="margin-bottom: var(--space-8);">
+            <div class="pricing-toggle-t" data-billing="monthly">
+              <span class="pricing-toggle-t__label is-active" data-billing-option="monthly">Monthly</span>
+              <label class="switch-t"><input type="checkbox" data-billing-switch /><span class="switch-t__track"></span></label>
+              <span class="pricing-toggle-t__label pricing-toggle-t__label--yearly" data-billing-option="yearly">Yearly <span class="badge-t badge-t--soft-success">-20%</span></span>
+            </div>
+          </div>
+          <div class="pricing-grid" data-animate="stagger" data-animate-target=".pricing-card">
+            <div class="card-t pricing-card">
+              <span class="pricing-card__badge badge-t badge-t--soft-primary">Starter</span>
+              <h4 class="pricing-card__title">Starter</h4>
+              <p class="pricing-card__desc">For small teams getting off the ground.</p>
+              <div class="pricing-card__price"><span data-price-monthly>$19</span><span data-price-yearly>$180</span><span class="pricing-card__price-period">/ mo</span></div>
+              <ul class="pricing-card__features">
+                <li><i class="bi bi-check-circle-fill"></i> 3 team seats</li>
+                <li><i class="bi bi-check-circle-fill"></i> 10GB storage</li>
+                <li class="is-excluded"><i class="bi bi-x-circle"></i> Priority support</li>
+              </ul>
+              <a href="pricing.html" class="btn-t btn-t--outline btn-t--block pricing-card__cta">Choose Starter</a>
+            </div>
+            <div class="card-t pricing-card pricing-card--featured">
+              <span class="pricing-card__badge badge-t badge-t--gradient">Most Popular</span>
+              <h4 class="pricing-card__title">Growth</h4>
+              <p class="pricing-card__desc">For growing teams that need more power.</p>
+              <div class="pricing-card__price"><span data-price-monthly>$49</span><span data-price-yearly>$470</span><span class="pricing-card__price-period">/ mo</span></div>
+              <ul class="pricing-card__features">
+                <li><i class="bi bi-check-circle-fill"></i> Unlimited seats</li>
+                <li><i class="bi bi-check-circle-fill"></i> 100GB storage</li>
+                <li><i class="bi bi-check-circle-fill"></i> Priority support</li>
+              </ul>
+              <a href="pricing.html" class="btn-t btn-t--gradient btn-t--block pricing-card__cta">Choose Growth</a>
+            </div>
+            <div class="card-t pricing-card">
+              <span class="pricing-card__badge badge-t badge-t--soft-accent">Scale</span>
+              <h4 class="pricing-card__title">Scale</h4>
+              <p class="pricing-card__desc">For larger orgs with custom needs.</p>
+              <div class="pricing-card__price"><span data-price-monthly>$99</span><span data-price-yearly>$950</span><span class="pricing-card__price-period">/ mo</span></div>
+              <ul class="pricing-card__features">
+                <li><i class="bi bi-check-circle-fill"></i> Unlimited everything</li>
+                <li><i class="bi bi-check-circle-fill"></i> 1TB storage</li>
+                <li><i class="bi bi-check-circle-fill"></i> Dedicated manager</li>
+              </ul>
+              <a href="pricing.html" class="btn-t btn-t--outline btn-t--block pricing-card__cta">Choose Scale</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--surface-alt">
+        <div class="container-t container-t-md">
+          <div class="section-header section-header--center" data-animate="fade-up">
+            <span class="text-eyebrow" style="justify-content:center;">FAQ</span>
+            <h2 class="section-header__title h2">Frequently asked questions</h2>
+          </div>
+          <div class="accordion accordion-t" data-animate="fade-up" data-animate-delay="0.1">
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq1">Is there a free trial?</button></h2>
+              <div id="sfaq1" class="accordion-collapse collapse show"><div class="accordion-body">Yes — 14 days, full access, no credit card required.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq2">Can I import from other tools?</button></h2>
+              <div id="sfaq2" class="accordion-collapse collapse"><div class="accordion-body">One-click importers exist for the most common project tools, with a CSV fallback for everything else.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sfaq3">Do you offer annual billing?</button></h2>
+              <div id="sfaq3" class="accordion-collapse collapse"><div class="accordion-body">Yes — annual plans save 20% compared to paying monthly.</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="cta-section" data-animate="scale-in">
+            <div class="cta-section__content">
+              <h2 class="cta-section__title h2">Ready to bring your team into one workspace?</h2>
+              <p class="cta-section__text">Start your free 14-day trial — no credit card required.</p>
+              <div class="cta-section__actions">
+                <a href="pricing.html" class="btn-t btn-t--white btn-t--lg">Start Free Trial</a>
+                <a href="contact.html" class="btn-t btn-t--outline btn-t--lg" style="border-color:rgba(255,255,255,0.5); color:#fff;">Talk to Sales</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+</main>
+
+    <!-- ============================ FOOTER ==================================== -->
+    <footer class="site-footer">
+      <div class="container-t container-t-xl">
+        <div class="site-footer__top">
+          <div class="site-footer__brand-col">
+            <span class="site-footer__brand">Aurora</span>
+            <p class="site-footer__about">
+              A premium, multi-purpose website theme for corporate, SaaS,
+              startup, and agency teams who want a polished web presence
+              without starting from a blank canvas.
+            </p>
+            <ul class="social-icons-t">
+              <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+              <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+              <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+              <li><a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+            </ul>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Quick Links</div>
+            <div class="footer-widget-t__links">
+              <a href="about.html">About Us</a>
+              <a href="services.html">Services</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="pricing.html">Pricing</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Resources</div>
+            <div class="footer-widget-t__links">
+              <a href="blog.html">Blog</a>
+              <a href="faq.html">FAQ</a>
+              <a href="case-studies.html">Case Studies</a>
+              <a href="careers.html">Careers</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div class="site-footer__newsletter-col">
+            <div class="footer-widget-t__title">Stay in the loop</div>
+            <p class="site-footer__about" style="margin-bottom: var(--space-4);">
+              Product updates and articles, at most twice a month.
+            </p>
+            <form class="newsletter-form-t" data-validate>
+              <input type="email" name="email" placeholder="you@company.com" data-rules="required|email" aria-label="Email address" />
+              <button type="submit" class="btn-t btn-t--gradient">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="footerYear"></span> Aurora. All rights reserved.</span>
+          <div class="site-footer__legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms &amp; Conditions</a>
+            <a href="cookie-policy.html">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================ GLOBAL OVERLAYS ============================= -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <div class="cookie-banner-t" id="cookieBanner">
+    <div class="cookie-banner-t__title">We use cookies</div>
+    <p class="cookie-banner-t__text">
+      We use cookies to improve your experience. Read our
+      <a href="cookie-policy.html" class="link-underline">Cookie Policy</a>.
+    </p>
+    <div class="cookie-banner-t__actions">
+      <button class="btn-t btn-t--primary btn-t--sm" data-cookie-accept>Accept</button>
+      <button class="btn-t btn-t--outline btn-t--sm" data-cookie-decline>Decline</button>
+    </div>
+  </div>
+
+  <!-- ============================ VENDOR JS (defer, in dependency order) === -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <!-- ============================ THEME JS (defer, dependency order) ======= -->
+  <script src="assets/js/utilities.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+
+  <!-- Lucide icons: render any <i data-lucide="..."></i> markup once the
+       library script has executed. -->
+  <script>
+    window.addEventListener("load", function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

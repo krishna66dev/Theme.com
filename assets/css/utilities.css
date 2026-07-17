@@ -1,0 +1,147 @@
+/* ==========================================================================
+   AURORA THEME — UTILITIES
+   Bootstrap already supplies spacing (m-*, p-*), flex (d-flex, justify-*),
+   and display utilities — we do NOT duplicate those. This file only adds
+   utilities Bootstrap has no equivalent for, or where we need our own
+   token scale instead of Bootstrap's default 0–5 spacer scale.
+   ========================================================================== */
+
+/* --- Gap, on our 1–12 token scale (Bootstrap's gap-* stops at 5) -------- */
+.gap-t-1 { gap: var(--space-1) !important; }
+.gap-t-2 { gap: var(--space-2) !important; }
+.gap-t-3 { gap: var(--space-3) !important; }
+.gap-t-4 { gap: var(--space-4) !important; }
+.gap-t-5 { gap: var(--space-5) !important; }
+.gap-t-6 { gap: var(--space-6) !important; }
+.gap-t-7 { gap: var(--space-7) !important; }
+.gap-t-8 { gap: var(--space-8) !important; }
+
+/* --- Section-level vertical rhythm -------------------------------------- */
+.py-section { padding-block: var(--section-padding-y) !important; }
+.pt-section { padding-top: var(--section-padding-y) !important; }
+.pb-section { padding-bottom: var(--section-padding-y) !important; }
+.px-section { padding-inline: var(--section-padding-x) !important; }
+
+/* Token-based margin/padding for the 6–12 range Bootstrap doesn't cover */
+.mt-t-9  { margin-top: var(--space-9) !important; }
+.mt-t-10 { margin-top: var(--space-10) !important; }
+.mb-t-9  { margin-bottom: var(--space-9) !important; }
+.mb-t-10 { margin-bottom: var(--space-10) !important; }
+.py-t-9  { padding-block: var(--space-9) !important; }
+.py-t-10 { padding-block: var(--space-10) !important; }
+
+/* --- Aspect ratios (native CSS, no Bootstrap equivalent shipped) -------- */
+.ratio-1x1   { aspect-ratio: 1 / 1; }
+.ratio-4x3   { aspect-ratio: 4 / 3; }
+.ratio-16x9  { aspect-ratio: 16 / 9; }
+.ratio-21x9  { aspect-ratio: 21 / 9; }
+.ratio-golden{ aspect-ratio: 1.618 / 1; }
+
+/* --- Height / width helpers beyond Bootstrap's w-25/50/75/100 ---------- */
+.h-screen { height: 100vh; height: 100svh; }
+.min-h-screen { min-height: 100vh; min-height: 100svh; }
+.h-fit { height: fit-content; }
+.w-fit { width: fit-content; }
+.max-w-full { max-width: 100%; }
+
+/* --- Sticky helpers with header-offset awareness ------------------------ */
+.sticky-top-header {
+  position: sticky;
+  top: calc(var(--header-height, 84px) + var(--space-5));
+  z-index: var(--z-sticky);
+}
+
+.sticky-bottom-safe {
+  position: sticky;
+  bottom: var(--space-4);
+  z-index: var(--z-sticky);
+}
+
+/* --- Alignment helpers not covered by Bootstrap's flex utilities -------- */
+.center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* --- Visual utilities ---------------------------------------------------- */
+.bg-surface { background-color: var(--color-surface) !important; }
+.bg-surface-alt { background-color: var(--color-surface-alt) !important; }
+.bg-mesh {
+  position: relative;
+  background-image: var(--gradient-mesh);
+  background-repeat: no-repeat;
+}
+.bg-gradient-aurora { background: var(--gradient-aurora) !important; }
+.bg-gradient-aurora-soft { background: var(--gradient-aurora-soft) !important; }
+
+.border-token { border: 1px solid var(--color-border) !important; }
+.border-token-strong { border: 1px solid var(--color-border-strong) !important; }
+
+.rounded-t-xs { border-radius: var(--radius-xs) !important; }
+.rounded-t-sm { border-radius: var(--radius-sm) !important; }
+.rounded-t-md { border-radius: var(--radius-md) !important; }
+.rounded-t-lg { border-radius: var(--radius-lg) !important; }
+.rounded-t-xl { border-radius: var(--radius-xl) !important; }
+.rounded-t-2xl { border-radius: var(--radius-2xl) !important; }
+.rounded-t-pill { border-radius: var(--radius-pill) !important; }
+
+.shadow-t-xs { box-shadow: var(--shadow-xs) !important; }
+.shadow-t-sm { box-shadow: var(--shadow-sm) !important; }
+.shadow-t-md { box-shadow: var(--shadow-md) !important; }
+.shadow-t-lg { box-shadow: var(--shadow-lg) !important; }
+.shadow-t-xl { box-shadow: var(--shadow-xl) !important; }
+.shadow-none-t { box-shadow: none !important; }
+
+/* --- Glassmorphism (subtle, per design brief) --------------------------- */
+.glass {
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--color-border-strong) 60%, transparent);
+}
+
+/* --- Visibility / state utilities --------------------------------------- */
+.is-disabled,
+[disabled] {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.visually-hidden-when-empty:empty { display: none !important; }
+
+.no-scroll {
+  overflow: hidden !important;
+  height: 100vh;
+}
+
+/* --- JS-driven reveal hook (paired with animations.js / ScrollTrigger) -- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: transform, opacity;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

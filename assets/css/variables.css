@@ -1,0 +1,361 @@
+/* ==========================================================================
+   AURORA THEME — DESIGN TOKENS
+   Single source of truth for color, type, spacing, radius, motion & shadow.
+   Every other stylesheet consumes these variables — never hard-code a value
+   that already has a token here.
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------
+     1. COLOR — RAW PALETTE
+     These are the only hex values in the whole codebase. Everything else
+     (semantic tokens below, component styles in later iterations) refers
+     back to these via var(--aurora-*) or the semantic aliases.
+     --------------------------------------------------------------------- */
+  --aurora-violet-50:  #F1EFFE;
+  --aurora-violet-100: #E0DCFD;
+  --aurora-violet-200: #C2B9FB;
+  --aurora-violet-300: #A196F7;
+  --aurora-violet-400: #8272EF;
+  --aurora-violet-500: #4C3AE3; /* primary */
+  --aurora-violet-600: #3D2ECB;
+  --aurora-violet-700: #2F23A0;
+  --aurora-violet-800: #221A75;
+  --aurora-violet-900: #16114D;
+
+  --aurora-teal-50:  #E8FCFA;
+  --aurora-teal-100: #C9F8F2;
+  --aurora-teal-200: #96F0E6;
+  --aurora-teal-300: #55E1D3;
+  --aurora-teal-400: #17D7C4; /* accent */
+  --aurora-teal-500: #0FB9A8;
+  --aurora-teal-600: #0C948A;
+  --aurora-teal-700: #0B756E;
+  --aurora-teal-800: #0B5C57;
+  --aurora-teal-900: #073F3C;
+
+  --aurora-ink-50:  #F5F6F8;
+  --aurora-ink-100: #E5E7EE;
+  --aurora-ink-200: #CBCEDA;
+  --aurora-ink-300: #9AA1AC;
+  --aurora-ink-400: #656B78; /* darkened from #6B7280 — fixes a 4.47:1 AA-fail on surface-alt to 4.94:1 */
+  --aurora-ink-500: #454B57;
+  --aurora-ink-600: #2C303B;
+  --aurora-ink-700: #1B1E27;
+  --aurora-ink-800: #12151C;
+  --aurora-ink-900: #0B0D12;
+
+  --aurora-green-500:  #1FAE6E;
+  --aurora-red-500:    #E5484D;
+  --aurora-amber-500:  #F5A623;
+  --aurora-blue-500:   #3E8BFF;
+
+  /* ---------------------------------------------------------------------
+     2. GRADIENT SIGNATURE
+     The violet → teal aurora sweep. Used sparingly: CTAs, focus rings,
+     section dividers, chart accents. Never as a full-page background.
+     --------------------------------------------------------------------- */
+  --gradient-aurora: linear-gradient(115deg, var(--aurora-violet-500) 0%, var(--aurora-violet-400) 42%, var(--aurora-teal-400) 100%);
+  --gradient-aurora-soft: linear-gradient(115deg, rgba(76,58,227,0.12) 0%, rgba(23,215,196,0.12) 100%);
+  --gradient-mesh-light: radial-gradient(60% 60% at 15% 10%, rgba(76,58,227,0.10) 0%, rgba(76,58,227,0) 60%),
+                         radial-gradient(50% 50% at 85% 25%, rgba(23,215,196,0.10) 0%, rgba(23,215,196,0) 60%);
+  --gradient-mesh-dark: radial-gradient(60% 60% at 15% 10%, rgba(130,114,239,0.16) 0%, rgba(130,114,239,0) 60%),
+                        radial-gradient(50% 50% at 85% 25%, rgba(23,215,196,0.14) 0%, rgba(23,215,196,0) 60%);
+
+  /* ---------------------------------------------------------------------
+     3. RADIUS
+     --------------------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ---------------------------------------------------------------------
+     4. SPACING SCALE (4px base)
+     --------------------------------------------------------------------- */
+  --space-1: 0.25rem;   /* 4px  */
+  --space-2: 0.5rem;    /* 8px  */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 2.5rem;    /* 40px */
+  --space-8: 3rem;      /* 48px */
+  --space-9: 4rem;      /* 64px */
+  --space-10: 5rem;     /* 80px */
+  --space-11: 6.25rem;  /* 100px */
+  --space-12: 8rem;     /* 128px */
+
+  --section-padding-y: clamp(3.5rem, 6vw, 8rem);
+  --section-padding-x: clamp(1.25rem, 5vw, 3rem);
+
+  /* ---------------------------------------------------------------------
+     5. TYPOGRAPHY
+     Display: Bricolage Grotesque — the signature headline face, character-
+     ful ink-trap grotesk used with restraint (H1/H2/eyebrow numerals only).
+     Body: Inter — neutral, highly legible workhorse for paragraphs & UI.
+     Mono: JetBrains Mono — data, code, timestamps, badges.
+     --------------------------------------------------------------------- */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-display-xl: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+  --fs-display-lg: clamp(2.25rem, 1.7rem + 2.6vw, 4.25rem);
+  --fs-h1: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --fs-h2: clamp(1.65rem, 1.4rem + 1.2vw, 2.5rem);
+  --fs-h3: clamp(1.35rem, 1.2rem + 0.7vw, 1.85rem);
+  --fs-h4: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  --fs-h5: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+  --fs-h6: 1rem;
+  --fs-body-lg: clamp(1.05rem, 1rem + 0.2vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-caption: 0.75rem;
+  --fs-label: 0.8125rem;
+  --fs-button: 0.9375rem;
+  --fs-nav: 0.9375rem;
+
+  --lh-tight: 1.1;
+  --lh-heading: 1.25;
+  --lh-body: 1.65;
+  --lh-loose: 1.8;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.08em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* ---------------------------------------------------------------------
+     6. MOTION
+     --------------------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 450ms;
+  --duration-slower: 700ms;
+
+  --transition-base: var(--duration-base) var(--ease-standard);
+  --transition-transform: transform var(--duration-slow) var(--ease-out-expo);
+  --transition-colors: color var(--duration-fast) var(--ease-standard),
+                        background-color var(--duration-fast) var(--ease-standard),
+                        border-color var(--duration-fast) var(--ease-standard);
+
+  /* ---------------------------------------------------------------------
+     7. SHADOW / ELEVATION
+     Soft, tinted with ink at low opacity rather than pure black.
+     --------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(11, 13, 18, 0.06);
+  --shadow-sm: 0 2px 8px rgba(11, 13, 18, 0.06), 0 1px 2px rgba(11, 13, 18, 0.04);
+  --shadow-md: 0 8px 24px rgba(11, 13, 18, 0.08), 0 2px 6px rgba(11, 13, 18, 0.04);
+  --shadow-lg: 0 16px 48px rgba(11, 13, 18, 0.12), 0 4px 12px rgba(11, 13, 18, 0.05);
+  --shadow-xl: 0 24px 64px rgba(11, 13, 18, 0.16), 0 8px 20px rgba(11, 13, 18, 0.06);
+  --shadow-glow-primary: 0 0 0 1px rgba(76, 58, 227, 0.15), 0 8px 32px rgba(76, 58, 227, 0.25);
+  --shadow-glow-accent: 0 0 0 1px rgba(23, 215, 196, 0.15), 0 8px 32px rgba(23, 215, 196, 0.22);
+
+  /* ---------------------------------------------------------------------
+     8. Z-INDEX SCALE
+     --------------------------------------------------------------------- */
+  --z-behind: -1;
+  --z-base: 1;
+  --z-dropdown: 200;
+  --z-sticky: 300;
+  --z-header: 400;
+  --z-overlay: 500;
+  --z-drawer: 600;
+  --z-modal: 700;
+  --z-popover: 800;
+  --z-toast: 900;
+  --z-cookie: 950;
+  --z-max: 999;
+
+  /* ---------------------------------------------------------------------
+     9. CONTAINERS
+     --------------------------------------------------------------------- */
+  --container-sm: 640px;
+  --container-md: 840px;
+  --container-lg: 1140px;
+  --container-xl: 1320px;
+  --container-xxl: 1480px;
+
+  /* ---------------------------------------------------------------------
+     10. OPACITY SCALE
+     --------------------------------------------------------------------- */
+  --opacity-disabled: 0.45;
+  --opacity-muted: 0.7;
+  --opacity-overlay: 0.6;
+  --opacity-hover-tint: 0.08;
+}
+
+/* ==========================================================================
+   SEMANTIC THEME TOKENS — LIGHT (default)
+   Component CSS should only ever reference these semantic names, never the
+   raw palette above, so the whole UI re-themes by flipping one attribute.
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  --color-primary: var(--aurora-violet-500);
+  --color-primary-hover: var(--aurora-violet-600);
+  --color-primary-active: var(--aurora-violet-700);
+  --color-primary-subtle: var(--aurora-violet-50);
+  --color-primary-contrast: #FFFFFF;
+
+  --color-secondary: var(--aurora-ink-800);
+  --color-secondary-hover: var(--aurora-ink-700);
+  --color-secondary-contrast: #FFFFFF;
+
+  --color-accent: var(--aurora-teal-400);
+  --color-accent-hover: var(--aurora-teal-500);
+  --color-accent-subtle: var(--aurora-teal-50);
+  --color-accent-contrast: var(--aurora-ink-900);
+
+  --color-success: var(--aurora-green-500);
+  --color-danger: var(--aurora-red-500);
+  --color-warning: var(--aurora-amber-500);
+  --color-info: var(--aurora-blue-500);
+
+  /* Text-safe variants: the base success/danger/warning tokens above read
+     fine as icons, borders, and background tints, but fail WCAG AA (4.5:1)
+     as small text on light surfaces. These are darkened specifically for
+     that use — see .field-error, .badge-t--soft-*, .alert-t--* text color. */
+  --color-success-text: color-mix(in srgb, var(--color-success) 70%, black);
+  --color-danger-text: color-mix(in srgb, var(--color-danger) 85%, black);
+  --color-warning-text: color-mix(in srgb, var(--color-warning) 65%, black);
+
+  --color-bg: #FAFAFC;
+  --color-bg-raised: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: var(--aurora-ink-50);
+  --color-overlay: rgba(11, 13, 18, 0.55);
+
+  --color-border: var(--aurora-ink-100);
+  --color-border-strong: var(--aurora-ink-200);
+
+  --color-text: var(--aurora-ink-700);
+  --color-text-muted: var(--aurora-ink-400);
+  --color-heading: var(--aurora-ink-900);
+  --color-link: var(--color-primary);
+
+  --gradient-mesh: var(--gradient-mesh-light);
+  --shadow-color-base: 11, 13, 18;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   SEMANTIC THEME TOKENS — DARK
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-primary: var(--aurora-violet-400);
+  --color-primary-hover: var(--aurora-violet-300);
+  --color-primary-active: var(--aurora-violet-200);
+  --color-primary-subtle: rgba(130, 114, 239, 0.14);
+  --color-primary-contrast: #FFFFFF;
+
+  --color-secondary: var(--aurora-ink-100);
+  --color-secondary-hover: #FFFFFF;
+  --color-secondary-contrast: var(--aurora-ink-900);
+
+  --color-accent: var(--aurora-teal-300);
+  --color-accent-hover: var(--aurora-teal-200);
+  --color-accent-subtle: rgba(23, 215, 196, 0.14);
+  --color-accent-contrast: var(--aurora-ink-900);
+
+  --color-success: #34C97F;
+  --color-danger: #F0666B;
+  --color-warning: #F7B84B;
+  --color-info: #5C9EFF;
+
+  /* Already light enough to pass AA as text on dark surfaces — no
+     darkening needed here, unlike the light theme's -text variants. */
+  --color-success-text: var(--color-success);
+  --color-danger-text: var(--color-danger);
+  --color-warning-text: var(--color-warning);
+
+  --color-bg: var(--aurora-ink-900);
+  --color-bg-raised: var(--aurora-ink-800);
+  --color-surface: var(--aurora-ink-800);
+  --color-surface-alt: var(--aurora-ink-700);
+  --color-overlay: rgba(0, 0, 0, 0.65);
+
+  --color-border: var(--aurora-ink-700);
+  --color-border-strong: var(--aurora-ink-600);
+
+  --color-text: var(--aurora-ink-200);
+  --color-text-muted: var(--aurora-ink-300);
+  --color-heading: #F5F6F8;
+  --color-link: var(--color-primary);
+
+  --gradient-mesh: var(--gradient-mesh-dark);
+  --shadow-color-base: 0, 0, 0;
+
+  color-scheme: dark;
+}
+
+/* Respect OS-level preference before JS runs / when no explicit choice saved.
+   theme.js sets data-theme explicitly once a preference is known; this block
+   is the zero-flash fallback for the very first paint. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-primary: var(--aurora-violet-400);
+    --color-primary-hover: var(--aurora-violet-300);
+    --color-primary-active: var(--aurora-violet-200);
+    --color-primary-subtle: rgba(130, 114, 239, 0.14);
+    --color-primary-contrast: #FFFFFF;
+    --color-secondary: var(--aurora-ink-100);
+    --color-secondary-hover: #FFFFFF;
+    --color-secondary-contrast: var(--aurora-ink-900);
+    --color-accent: var(--aurora-teal-300);
+    --color-accent-hover: var(--aurora-teal-200);
+    --color-accent-subtle: rgba(23, 215, 196, 0.14);
+    --color-accent-contrast: var(--aurora-ink-900);
+    --color-success: #34C97F;
+    --color-danger: #F0666B;
+    --color-warning: #F7B84B;
+    --color-info: #5C9EFF;
+    --color-success-text: #34C97F;
+    --color-danger-text: #F0666B;
+    --color-warning-text: #F7B84B;
+    --color-bg: var(--aurora-ink-900);
+    --color-bg-raised: var(--aurora-ink-800);
+    --color-surface: var(--aurora-ink-800);
+    --color-surface-alt: var(--aurora-ink-700);
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --color-border: var(--aurora-ink-700);
+    --color-border-strong: var(--aurora-ink-600);
+    --color-text: var(--aurora-ink-200);
+    --color-text-muted: var(--aurora-ink-300);
+    --color-heading: #F5F6F8;
+    --color-link: var(--color-primary);
+    --gradient-mesh: var(--gradient-mesh-dark);
+    --shadow-color-base: 0, 0, 0;
+    color-scheme: dark;
+  }
+}
+
+/* Reduced motion: collapse every motion token to near-zero instead of
+   scattering `prefers-reduced-motion` checks through component files. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}

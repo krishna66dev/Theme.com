@@ -1,0 +1,114 @@
+/* ==========================================================================
+   AURORA THEME — LAYOUT
+   Container, section and grid scaffolding. We reuse Bootstrap's .row/.col-*
+   grid engine as instructed, and only add the wrapper/container layer that
+   Bootstrap's default container doesn't give us (custom max-widths tied to
+   our token scale, and a "section" primitive every page section sits in).
+   ========================================================================== */
+
+/* --- Custom container widths, layered on top of Bootstrap's .container -- */
+.container-t {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.container-t-sm { max-width: var(--container-sm); }
+.container-t-md { max-width: var(--container-md); }
+.container-t-lg { max-width: var(--container-lg); }
+.container-t-xl { max-width: var(--container-xl); }
+.container-t-xxl { max-width: var(--container-xxl); }
+
+@media (min-width: 576px) {
+  .container-t { padding-inline: var(--space-6); }
+}
+
+@media (min-width: 1200px) {
+  .container-t { padding-inline: var(--space-7); }
+}
+
+/* --- Section primitive --------------------------------------------------
+   Every page section (built in later iterations) wraps its content in
+   <section class="section">, giving consistent vertical rhythm and an
+   optional background variant without re-declaring padding everywhere. */
+.section {
+  position: relative;
+  padding-block: var(--section-padding-y);
+}
+
+.section--tight { padding-block: clamp(2.5rem, 4vw, 5rem); }
+.section--flush-top { padding-top: 0; }
+.section--flush-bottom { padding-bottom: 0; }
+
+.section--surface { background-color: var(--color-surface); }
+.section--surface-alt { background-color: var(--color-surface-alt); }
+.section--dark {
+  background-color: var(--aurora-ink-900);
+  color: var(--aurora-ink-200);
+}
+.section--dark h1, .section--dark h2, .section--dark h3,
+.section--dark h4, .section--dark h5, .section--dark h6 {
+  color: #FFFFFF;
+}
+
+.section--mesh {
+  background-image: var(--gradient-mesh);
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+/* --- Divider between stacked sections, used sparingly ------------------- */
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--color-border-strong) 50%, transparent);
+  border: none;
+}
+
+/* --- Responsive auto-fit grid for card collections (feature/service/blog
+   grids) — complements Bootstrap's fixed 12-col grid with a content-aware
+   alternative for when column count should depend on card min-width. */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 280px), 1fr));
+  gap: var(--space-6);
+}
+
+.grid-auto-fit--tight { --grid-gap: var(--space-4); gap: var(--grid-gap); }
+.grid-auto-fit--cards-sm { --grid-min: 240px; }
+.grid-auto-fit--cards-lg { --grid-min: 340px; }
+
+/* --- Split layout (image + content), a recurring marketing pattern ------ */
+.split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .split {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-10);
+  }
+  .split--reverse > :first-child { order: 2; }
+}
+
+/* --- Stack with consistent vertical rhythm between direct children ------ */
+.stack-gap-sm > * + * { margin-top: var(--space-3); }
+.stack-gap-md > * + * { margin-top: var(--space-5); }
+.stack-gap-lg > * + * { margin-top: var(--space-8); }
+
+/* --- Full-bleed helper: break an element out of a constrained container - */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* --- Anchor offset so in-page nav links clear the sticky header --------- */
+[id] {
+  scroll-margin-top: calc(var(--header-height, 84px) + var(--space-4));
+}

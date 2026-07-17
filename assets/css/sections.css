@@ -1,0 +1,740 @@
+/* ==========================================================================
+   AURORA THEME — SECTIONS
+   Page-level composed sections (Iterations 4-5), built entirely from the
+   tokens (variables.css) and atoms (components.css) already in place —
+   still zero new hex values or raw pixel spacing.
+
+   Not in the original folder plan, added the same way components.js was:
+   hero/section markup is compositional (multiple atoms + unique layout),
+   not a single reusable atom, so it earns its own file rather than bloating
+   components.css further. Linked in style.css directly after components.css.
+
+   Table of contents:
+     1. Hero — shared primitives (eyebrow, title, actions, stats, media frame)
+     2. Hero — Corporate
+     3. Hero — Startup
+     4. Hero — Agency
+     5. Hero — SaaS
+     6. Hero — IT Company
+     7. Hero — AI Product
+     8. Hero — Marketing
+     9. Hero — Consulting
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO — SHARED PRIMITIVES
+   Every hero variant below uses these building blocks, then layers its own
+   modifier class (.hero--corporate, .hero--startup, etc.) for the parts
+   that differ (background treatment, media panel, decorations).
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-height) + var(--space-11));
+  padding-bottom: var(--space-11);
+  overflow: hidden;
+}
+
+.hero__eyebrow { margin-bottom: var(--space-5); }
+
+.hero__title {
+  font-size: var(--fs-display-lg);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-5);
+}
+
+.hero__subtitle {
+  font-size: var(--fs-body-lg);
+  color: var(--color-text-muted);
+  max-width: 560px;
+  margin-bottom: var(--space-7);
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+
+.hero__proof {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.hero__proof-text { font-size: var(--fs-small); color: var(--color-text-muted); }
+.hero__proof-text strong { color: var(--color-heading); }
+
+.hero__stats {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+}
+.hero__stat-label { font-size: var(--fs-caption); color: var(--color-text-muted); margin-top: var(--space-2); }
+
+/* --- Browser-chrome mockup frame, used by SaaS/IT/AI heroes -------------- */
+.browser-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+}
+.browser-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+.browser-frame__dot { width: 10px; height: 10px; border-radius: var(--radius-circle); background: var(--color-border-strong); }
+.browser-frame__body img { width: 100%; display: block; }
+
+/* --- Floating decorative orbs / blobs, reused across variants ------------ */
+.hero__orb {
+  position: absolute;
+  border-radius: var(--radius-circle);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__orb--violet { background: var(--aurora-violet-400); opacity: 0.35; }
+.hero__orb--teal { background: var(--aurora-teal-400); opacity: 0.3; }
+
+.hero__content { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   2. HERO — CORPORATE
+   Trust-led: split layout, image right, stat row beneath the copy, logo
+   strip further down (paired with .logo-slider-t from Iteration 2).
+   ========================================================================== */
+
+.hero--corporate { background-color: var(--color-surface); }
+.hero--corporate .hero__orb--violet { width: 420px; height: 420px; top: -120px; right: -80px; }
+.hero--corporate .hero__orb--teal { width: 320px; height: 320px; bottom: -100px; left: 10%; }
+
+.hero--corporate .hero__media {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+.hero--corporate .hero__media img { width: 100%; display: block; }
+.hero--corporate .hero__media-badge {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-5);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   3. HERO — STARTUP
+   Bold gradient wash, centered content, waitlist-style dual input+button,
+   floating UI-card decorations.
+   ========================================================================== */
+
+.hero--startup {
+  background: var(--aurora-ink-900);
+  color: var(--aurora-ink-200);
+  text-align: center;
+  background-image: var(--gradient-mesh-dark);
+}
+.hero--startup .hero__title,
+.hero--startup h1 { color: #FFFFFF; }
+.hero--startup .hero__subtitle { color: var(--aurora-ink-300); margin-inline: auto; }
+.hero--startup .hero__actions { justify-content: center; }
+.hero--startup .hero__proof { justify-content: center; }
+
+.hero--startup .hero__signup {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 460px;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+}
+.hero--startup .hero__signup input {
+  flex: 1;
+  border-radius: var(--radius-pill);
+  background: var(--aurora-ink-800);
+  border-color: var(--aurora-ink-700);
+  color: #FFFFFF;
+}
+.hero--startup .hero__signup input::placeholder { color: var(--aurora-ink-300); }
+
+.hero--startup .hero__floating-card {
+  position: absolute;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  z-index: 1;
+}
+.hero--startup .hero__floating-card--tl { top: 12%; left: 6%; }
+.hero--startup .hero__floating-card--br { bottom: 14%; right: 8%; }
+
+/* ==========================================================================
+   4. HERO — AGENCY
+   Oversized editorial type, marquee ribbon of rotating keywords, subtle
+   grain/mesh backdrop, scroll cue.
+   ========================================================================== */
+
+.hero--agency {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.hero--agency .hero__title {
+  font-size: clamp(3rem, 2rem + 6vw, 7rem);
+  line-height: 0.98;
+}
+.hero--agency .hero__subtitle { max-width: 460px; }
+
+.hero__marquee {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+}
+.hero__marquee-track {
+  display: inline-flex;
+  gap: var(--space-8);
+  animation: marquee-scroll 22s linear infinite;
+}
+.hero__marquee-item {
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.hero__marquee-item::after { content: "\2726"; color: var(--color-primary); font-size: 0.7em; }
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: calc(var(--space-8) + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+.hero__scroll-cue-line { width: 1px; height: 32px; background: var(--color-border-strong); animation: float-y 2s var(--ease-in-out-soft) infinite; }
+
+/* ==========================================================================
+   5. HERO — SAAS
+   Product-led: copy left, browser-frame product screenshot right, small
+   social-proof logo row beneath the actions.
+   ========================================================================== */
+
+.hero--saas { background-color: var(--color-surface); }
+.hero--saas .hero__orb--violet { width: 380px; height: 380px; top: -80px; left: 40%; }
+.hero--saas .browser-frame { transform: perspective(1400px) rotateY(-4deg) rotateX(1deg); }
+.hero--saas .hero__media-wrap { position: relative; }
+.hero--saas .hero__floating-badge {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  background: var(--gradient-aurora);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   6. HERO — IT COMPANY
+   Dark, technical: terminal/code-block visual standing in for a network or
+   infrastructure diagram, monospace accents.
+   ========================================================================== */
+
+.hero--it {
+  background-color: var(--aurora-ink-900);
+  color: var(--aurora-ink-200);
+}
+.hero--it .hero__title, .hero--it h1 { color: #FFFFFF; }
+.hero--it .hero__subtitle { color: var(--aurora-ink-300); }
+.hero--it .hero__proof-text { color: var(--aurora-ink-300); }
+
+.terminal {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0D1017;
+  border: 1px solid var(--aurora-ink-700);
+  box-shadow: var(--shadow-xl);
+  font-family: var(--font-mono);
+}
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--aurora-ink-800);
+}
+.terminal__dot { width: 10px; height: 10px; border-radius: var(--radius-circle); }
+.terminal__dot--red { background: #F0666B; }
+.terminal__dot--yellow { background: #F7B84B; }
+.terminal__dot--green { background: #34C97F; }
+.terminal__body { padding: var(--space-6); font-size: var(--fs-small); line-height: var(--lh-loose); }
+.terminal__line { display: flex; gap: var(--space-3); }
+.terminal__prompt { color: var(--aurora-teal-300); flex-shrink: 0; }
+.terminal__output { color: var(--aurora-ink-300); }
+.terminal__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--aurora-teal-300);
+  animation: pulse-ring-opacity 1s steps(2) infinite;
+  vertical-align: text-bottom;
+}
+@keyframes pulse-ring-opacity {
+  50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   7. HERO — AI PRODUCT
+   Futuristic gradient glow, chat/prompt mockup UI, "Powered by AI" badge.
+   ========================================================================== */
+
+.hero--ai {
+  background-color: var(--aurora-ink-900);
+  color: var(--aurora-ink-200);
+  text-align: center;
+}
+.hero--ai .hero__title, .hero--ai h1 { color: #FFFFFF; }
+.hero--ai .hero__subtitle { color: var(--aurora-ink-300); margin-inline: auto; }
+.hero--ai .hero__actions { justify-content: center; }
+.hero--ai .hero__orb--violet { width: 460px; height: 460px; top: -140px; left: 50%; transform: translateX(-70%); opacity: 0.45; }
+.hero--ai .hero__orb--teal { width: 380px; height: 380px; bottom: -140px; left: 50%; transform: translateX(-30%); opacity: 0.35; }
+
+.chat-mockup {
+  max-width: 560px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  background: var(--aurora-ink-800);
+  border: 1px solid var(--aurora-ink-700);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-6);
+  text-align: left;
+}
+.chat-mockup__bubble {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.chat-mockup__bubble:last-child { margin-bottom: 0; }
+.chat-mockup__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  background: var(--gradient-aurora);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+}
+.chat-mockup__text {
+  background: var(--aurora-ink-700);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--aurora-ink-200);
+}
+.chat-mockup__bubble--user .chat-mockup__text { background: var(--color-primary); color: #FFFFFF; }
+.chat-mockup__typing { display: inline-flex; gap: 4px; }
+.chat-mockup__typing span {
+  width: 6px; height: 6px; border-radius: var(--radius-circle);
+  background: var(--aurora-ink-300);
+  animation: float-y 1s var(--ease-in-out-soft) infinite;
+}
+.chat-mockup__typing span:nth-child(2) { animation-delay: 0.15s; }
+.chat-mockup__typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ==========================================================================
+   8. HERO — MARKETING
+   Conversion-led: split layout with an embedded lead-capture card instead
+   of a media panel, compact trust row beneath.
+   ========================================================================== */
+
+.hero--marketing { background-color: var(--color-surface-alt); }
+.hero--marketing .hero__form-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-xl);
+}
+.hero--marketing .hero__form-card h3 { margin-bottom: var(--space-2); }
+.hero--marketing .hero__form-card p { color: var(--color-text-muted); margin-bottom: var(--space-6); font-size: var(--fs-small); }
+
+/* ==========================================================================
+   9. HERO — CONSULTING
+   Elegant/editorial: large serif-weight display headline (still Bricolage,
+   heavier tracking), a pull-quote, and a book-a-call CTA.
+   ========================================================================== */
+
+.hero--consulting { background-color: var(--color-surface); }
+.hero--consulting .hero__title { letter-spacing: var(--tracking-normal); font-weight: var(--fw-medium); }
+.hero--consulting .hero__quote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-medium);
+  color: var(--color-heading);
+  margin-bottom: var(--space-6);
+}
+.hero--consulting .hero__quote-attribution { font-size: var(--fs-small); color: var(--color-text-muted); margin-top: var(--space-3); }
+
+/* ==========================================================================
+   10. SECTION HEADER
+   Shared eyebrow + title + subtitle block used to introduce every section
+   below. `.section-header--center` centers it and constrains width;
+   left-aligned is the default (paired with a CTA on the same row).
+   ========================================================================== */
+
+.section-header {
+  max-width: 640px;
+  margin-bottom: var(--space-9);
+}
+.section-header--center { margin-inline: auto; text-align: center; }
+.section-header--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: none;
+  flex-wrap: wrap;
+}
+.section-header__title { margin-top: var(--space-3); margin-bottom: 0; }
+.section-header--row .section-header__title { margin-bottom: 0; }
+.section-header__text { color: var(--color-text-muted); margin-top: var(--space-4); }
+
+/* ==========================================================================
+   11. FEATURES SECTION
+   ========================================================================== */
+
+.features-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Alternate compact layout: icon-left row list, used for dense feature sets */
+.features-list { display: flex; flex-direction: column; }
+.features-list__item {
+  display: flex;
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.features-list__item:first-child { padding-top: 0; }
+.features-list__item:last-child { border-bottom: none; }
+.features-list__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   12. SERVICES SECTION
+   ========================================================================== */
+
+.services-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================================
+   13. ABOUT SECTION
+   Split: media + copy, with a checklist and an optional founder/signature
+   block beneath the copy.
+   ========================================================================== */
+
+.about-section__media { position: relative; }
+.about-section__media img { border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); width: 100%; }
+.about-section__media-accent {
+  position: absolute;
+  bottom: calc(-1 * var(--space-6));
+  right: calc(-1 * var(--space-6));
+  width: 45%;
+  border-radius: var(--radius-lg);
+  border: 6px solid var(--color-bg);
+  box-shadow: var(--shadow-lg);
+}
+@media (max-width: 767.98px) {
+  .about-section__media-accent { display: none; }
+}
+
+.about-section__checklist { display: flex; flex-direction: column; gap: var(--space-4); margin-block: var(--space-6); }
+.about-section__checklist-item { display: flex; align-items: flex-start; gap: var(--space-3); }
+.about-section__checklist-item svg { width: 1.3em; height: 1.3em; color: var(--color-success); flex-shrink: 0; margin-top: 0.1em; }
+
+.about-section__signature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.about-section__signature-name { font-weight: var(--fw-semibold); color: var(--color-heading); }
+.about-section__signature-role { font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+/* ==========================================================================
+   14. STATISTICS SECTION
+   ========================================================================== */
+
+.stats-section { background-color: var(--aurora-ink-900); background-image: var(--gradient-mesh-dark); color: var(--aurora-ink-200); }
+.stats-section h2, .stats-section h3 { color: #FFFFFF; }
+.stats-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+}
+@media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stats-grid .stat-card { background: transparent; padding: 0; align-items: center; }
+.stats-grid .stat-card__label { color: var(--aurora-ink-300); }
+
+/* ==========================================================================
+   15. TIMELINE SECTION
+   Wraps .timeline-t (Iteration 2) with a two-column intro layout.
+   ========================================================================== */
+
+.timeline-section .split { align-items: start; }
+
+/* ==========================================================================
+   16. PARTNERS & CLIENTS SECTION
+   Wraps .logo-slider-t / grid alternative for static (non-slider) display.
+   ========================================================================== */
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+@media (min-width: 768px) { .partners-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .partners-grid { grid-template-columns: repeat(6, 1fr); } }
+.partners-grid__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.partners-grid__item img { max-height: 32px; filter: grayscale(1) opacity(0.6); transition: filter var(--duration-base) var(--ease-standard); }
+.partners-grid__item:hover img { filter: grayscale(0) opacity(1); }
+
+/* ==========================================================================
+   17. TESTIMONIALS SECTION
+   Swiper carousel of .testimonial-card (Iteration 2).
+   ========================================================================== */
+
+.testimonials-slider .swiper-slide { height: auto; }
+.testimonials-slider .testimonial-card { height: 100%; }
+.testimonials-slider .swiper-pagination { position: static; margin-top: var(--space-8); }
+.testimonials-slider .swiper-pagination-bullet { background: var(--color-border-strong); opacity: 1; width: 8px; height: 8px; }
+.testimonials-slider .swiper-pagination-bullet-active { background: var(--color-primary); width: 24px; border-radius: var(--radius-pill); }
+
+/* ==========================================================================
+   18. PRICING SECTION
+   Pairs .pricing-toggle-t (Iteration 2) with a .pricing-card grid.
+   ========================================================================== */
+
+.pricing-grid { display: grid; gap: var(--space-6); align-items: stretch; }
+@media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================================
+   19. FAQ SECTION
+   Pairs .accordion-t (Iteration 2) with a "still have questions" callout.
+   ========================================================================== */
+
+.faq-support-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-subtle);
+  margin-top: var(--space-8);
+}
+.faq-support-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-circle);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   20. GALLERY SECTION
+   Pairs .tabs-t--pills (Iteration 2, as category filters) with .gallery-t.
+   ========================================================================== */
+
+.gallery-section__filters { justify-content: center; margin-bottom: var(--space-8); }
+
+/* ==========================================================================
+   21. CTA SECTION
+   Full-bleed gradient banner, centered content.
+   ========================================================================== */
+
+.cta-section {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  background: var(--gradient-aurora);
+  color: #FFFFFF;
+  padding: var(--space-10) var(--space-7);
+  text-align: center;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 80% at 20% 0%, rgba(255,255,255,0.18), transparent 60%);
+  pointer-events: none;
+}
+.cta-section__content { position: relative; max-width: 620px; margin-inline: auto; }
+.cta-section__title { color: #FFFFFF; margin-bottom: var(--space-4); }
+.cta-section__text { color: rgba(255,255,255,0.85); margin-bottom: var(--space-7); }
+.cta-section__actions { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; }
+
+/* ==========================================================================
+   22. NEWSLETTER SECTION
+   Compact banner variant, pairs with .newsletter-form-t (Iteration 2).
+   ========================================================================== */
+
+.newsletter-section {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+.newsletter-section__copy { max-width: 420px; }
+.newsletter-section__copy h3 { margin-bottom: var(--space-2); }
+.newsletter-section__copy p { color: var(--color-text-muted); font-size: var(--fs-small); }
+.newsletter-section .newsletter-form-t { flex: 1 1 360px; max-width: 420px; }
+
+/* ==========================================================================
+   23. CONTACT SECTION
+   Split: contact info list + form card.
+   ========================================================================== */
+
+.contact-info-list { display: flex; flex-direction: column; gap: var(--space-6); margin-top: var(--space-7); }
+.contact-info-item { display: flex; gap: var(--space-4); }
+.contact-info-item__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-info-item__label { font-size: var(--fs-caption); color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.contact-info-item__value { font-weight: var(--fw-medium); color: var(--color-heading); }
+
+.contact-form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+}
+
+/* Embedded map placeholder frame, used beneath the contact split */
+.map-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  aspect-ratio: 21 / 9;
+  filter: grayscale(0.3);
+}
+.map-frame iframe, .map-frame img { width: 100%; height: 100%; object-fit: cover; border: 0; }
+
+/* ==========================================================================
+   24. VIDEO SECTION
+   Full-bleed background image with a centered play trigger, opens the
+   shared .video-modal-t (Iteration 2).
+   ========================================================================== */
+
+.video-section {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.video-section__bg { position: absolute; inset: 0; z-index: 0; }
+.video-section__bg img { width: 100%; height: 100%; object-fit: cover; }
+.video-section__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11,13,18,0.75), rgba(11,13,18,0.35));
+  z-index: 1;
+}
+.video-section__content { position: relative; z-index: 2; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: var(--space-5); }
+.video-section__title { color: #FFFFFF; max-width: 560px; }

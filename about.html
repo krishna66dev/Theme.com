@@ -1,0 +1,490 @@
+<!--
+  AURORA THEME — HTML BOILERPLATE
+  This is not a page. It is the base template every real page (index.html,
+  about.html, blog-details.html, etc., built in Iterations 6-9) starts from.
+  Copy this file, rename it, then replace the content inside <main> and the
+  per-page <title>/meta values.
+
+  Placeholders to replace per page:
+    About Us          - e.g. "About Us"
+    Aurora is built by an 18-year-old team that has shipped enterprise systems, SaaS products, and everything in between. Meet the people and the story behind it.    - 150-160 char meta description
+    https://example.com/about.html            - canonical absolute URL
+    assets/images/og-image.jpg        - 1200x630 social share image
+-->
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- ============================ PRIMARY SEO ============================ -->
+  <title>About Us · Aurora</title>
+  <meta name="description" content="Aurora is built by an 18-year-old team that has shipped enterprise systems, SaaS products, and everything in between. Meet the people and the story behind it." />
+  <link rel="canonical" href="https://example.com/about.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#4C3AE3" />
+
+  <!-- ============================ OPEN GRAPH ============================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Us · Aurora" />
+  <meta property="og:description" content="Aurora is built by an 18-year-old team that has shipped enterprise systems, SaaS products, and everything in between. Meet the people and the story behind it." />
+  <meta property="og:url" content="https://example.com/about.html" />
+  <meta property="og:image" content="assets/images/og-image.jpg" />
+  <meta property="og:site_name" content="Aurora" />
+
+  <!-- ============================ TWITTER CARD =========================== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Us · Aurora" />
+  <meta name="twitter:description" content="Aurora is built by an 18-year-old team that has shipped enterprise systems, SaaS products, and everything in between. Meet the people and the story behind it." />
+  <meta name="twitter:image" content="assets/images/og-image.jpg" />
+
+  <!-- ============================ FAVICONS =============================== -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ============================ PRECONNECT ============================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://unpkg.com" />
+
+  <!-- ============================ FONTS =================================== -->
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+
+  <!-- ============================ VENDOR CSS =============================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- ============================ THEME CSS ================================ -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Optional per-page stylesheet, only on pages that need one:
+  <link rel="stylesheet" href="assets/css/pages/{{page-name}}.css" /> -->
+
+  <!-- ============================ STRUCTURED DATA ==========================
+       Add page-specific JSON-LD here (Organization / BreadcrumbList / Article
+       / FAQPage etc.) once real page content exists — Iterations 6-9. -->
+
+  <!-- Sets html.no-js -> html (no class) the instant JS is confirmed running,
+       so no-js/has-js CSS branches (progressive enhancement) work reliably. -->
+  <script>document.documentElement.classList.remove("no-js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================ SCROLL PROGRESS =========================== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============================ HEADER ====================================
+       Use `site-header--solid` for inner pages, `site-header--transparent`
+       for pages with a full-bleed hero right underneath (Iteration 4). -->
+  <header class="site-header site-header--transparent">
+    <div class="container-t container-t-xl">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__brand">
+          <span class="text-gradient">Aurora</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <div class="site-nav__item">
+            <a href="index.html" class="site-nav__link">Home</a>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link is-active" aria-expanded="false" aria-haspopup="true">
+              Company
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="site-nav__dropdown" role="menu">
+              <a href="about.html" class="site-nav__dropdown-link" role="menuitem">About Us</a>
+              <a href="team.html" class="site-nav__dropdown-link" role="menuitem">Our Team</a>
+              <a href="careers.html" class="site-nav__dropdown-link" role="menuitem">Careers</a>
+              <a href="testimonials.html" class="site-nav__dropdown-link" role="menuitem">Testimonials</a>
+              <a href="partners.html" class="site-nav__dropdown-link" role="menuitem">Partners</a>
+              <a href="clients.html" class="site-nav__dropdown-link" role="menuitem">Clients</a>
+            </div>
+          </div>
+
+          <div class="site-nav__item">
+            <button class="site-nav__link" aria-expanded="false" aria-haspopup="true">
+              Services
+              <svg class="site-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="mega-menu" role="menu">
+              <div>
+                <div class="mega-menu__column-title">Solutions</div>
+                <div class="mega-menu__links">
+                  <a href="services.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-diagram-3"></i></span> All Services
+                  </a>
+                  <a href="industries.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-building"></i></span> Industries
+                  </a>
+                  <a href="solutions.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-puzzle"></i></span> Solutions
+                  </a>
+                  <a href="case-studies.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-graph-up-arrow"></i></span> Case Studies
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Homepages</div>
+                <div class="mega-menu__links">
+                  <a href="index.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-buildings"></i></span> Corporate
+                  </a>
+                  <a href="index-saas.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-clouds"></i></span> SaaS
+                  </a>
+                  <a href="index-agency.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-palette"></i></span> Agency
+                  </a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-menu__column-title">Resources</div>
+                <div class="mega-menu__links">
+                  <a href="blog.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-journal-text"></i></span> Blog
+                  </a>
+                  <a href="faq.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-question-circle"></i></span> FAQ
+                  </a>
+                  <a href="pricing.html" class="mega-menu__link" role="menuitem">
+                    <span class="mega-menu__link-icon"><i class="bi bi-tag"></i></span> Pricing
+                  </a>
+                </div>
+              </div>
+              <div class="mega-menu__promo">
+                <div class="mega-menu__promo-title">Book a free consult</div>
+                <p class="mega-menu__promo-text">30 minutes with our solutions team, no commitment.</p>
+                <a href="book-appointment.html" class="btn-t btn-t--white btn-t--sm">Schedule now</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="portfolio.html" class="site-nav__link">Portfolio</a>
+          <a href="pricing.html" class="site-nav__link">Pricing</a>
+          <a href="contact.html" class="site-nav__link">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="btn-icon" data-search-open aria-label="Open search">
+            <i class="bi bi-search"></i>
+          </button>
+          <button class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <a href="contact.html" class="btn-t btn-t--gradient site-header__cta">Get Started</a>
+          <button class="mobile-nav-trigger" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu" aria-controls="mobileNav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ MOBILE OFFCANVAS NAV ======================= -->
+  <div class="offcanvas offcanvas-end drawer-t" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <span class="site-header__brand" id="mobileNavLabel"><span class="text-gradient">Aurora</span></span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="mobile-nav" aria-label="Mobile">
+        <div class="mobile-nav__list">
+          <a href="index.html" class="mobile-nav__link">Home</a>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavCompany" aria-expanded="false">
+            Company
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavCompany">
+            <a href="about.html">About Us</a>
+            <a href="team.html">Our Team</a>
+            <a href="careers.html">Careers</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="partners.html">Partners</a>
+            <a href="clients.html">Clients</a>
+          </div>
+
+          <button class="mobile-nav__link" data-bs-toggle="collapse" data-bs-target="#mnavServices" aria-expanded="false">
+            Services
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="collapse mobile-nav__submenu" id="mnavServices">
+            <a href="services.html">All Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="case-studies.html">Case Studies</a>
+          </div>
+
+          <a href="portfolio.html" class="mobile-nav__link">Portfolio</a>
+          <a href="pricing.html" class="mobile-nav__link">Pricing</a>
+          <a href="contact.html" class="mobile-nav__link">Contact</a>
+        </div>
+      </nav>
+
+      <div class="mobile-nav__footer">
+        <a href="contact.html" class="btn-t btn-t--gradient btn-t--block">Get Started</a>
+        <div class="mobile-nav__theme-row">
+          <span>Dark mode</span>
+          <label class="switch-t">
+            <input type="checkbox" data-theme-toggle />
+            <span class="switch-t__track"></span>
+          </label>
+        </div>
+        <ul class="social-icons-t">
+          <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+          <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ SEARCH POPUP ================================ -->
+  <div class="search-popup" id="searchPopup">
+    <button class="search-popup__close btn-icon" data-search-close aria-label="Close search">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <div class="search-popup__panel">
+      <div class="search-popup__field">
+        <i class="bi bi-search search-popup__icon"></i>
+        <input type="search" placeholder="Search pages, services, articles..." aria-label="Search" />
+      </div>
+      <p class="search-popup__hint">Press <kbd>Esc</kbd> to close · <kbd>Ctrl</kbd>+<kbd>K</kbd> to reopen anytime</p>
+    </div>
+  </div>
+
+  <div id="page-wrapper">
+    <div class="header-spacer"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="page-banner">
+        <div class="container-t container-t-lg">
+          <span class="text-eyebrow" style="justify-content:center; color:var(--aurora-teal-300);">Company</span>
+          <h1 class="page-banner__title">About Aurora</h1>
+          <nav class="breadcrumb-t" aria-label="Breadcrumb">
+            <span class="breadcrumb-t__item"><a href="index.html">Home</a></span>
+            <span class="breadcrumb-t__sep"><i class="bi bi-chevron-right"></i></span>
+            <span class="breadcrumb-t__item" aria-current="page">About Us</span>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="split">
+            <div class="about-section__media" data-animate="fade-in">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&amp;q=80" alt="Team reviewing product designs together">
+              <img class="about-section__media-accent" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&amp;q=80" alt="Close-up of a whiteboard planning session">
+            </div>
+            <div data-animate="fade-up" data-animate-delay="0.1">
+              <span class="text-eyebrow">Our Story</span>
+              <h2 class="h2" style="margin-top:var(--space-3);">Built by people who've shipped this before</h2>
+              <p class="text-muted">Aurora started after years of rebuilding the same marketing-site scaffolding for every client. We got tired of starting from zero, so we built the foundation we wished we'd had — then decided to share it.</p>
+              <div class="about-section__checklist">
+                <div class="about-section__checklist-item"><i class="bi bi-check-circle-fill"></i> 18 years building for enterprise &amp; startups alike</div>
+                <div class="about-section__checklist-item"><i class="bi bi-check-circle-fill"></i> A design system, not just a template</div>
+                <div class="about-section__checklist-item"><i class="bi bi-check-circle-fill"></i> Accessibility and performance treated as requirements</div>
+              </div>
+              <div class="about-section__signature">
+                <span class="avatar">MP</span>
+                <div><div class="about-section__signature-name">Maya Patel</div><div class="about-section__signature-role">Founder &amp; Creative Director</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stats-section">
+        <div class="container-t container-t-xl">
+          <div class="section-header section-header--center" data-animate="fade-up">
+            <span class="text-eyebrow" style="justify-content:center; color:var(--aurora-teal-300);">By The Numbers</span>
+            <h2 class="section-header__title h2">Results our clients can point to</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-card__value" data-counter="2400" data-counter-suffix="+">0</div><div class="stat-card__label">Companies served</div></div>
+            <div class="stat-card"><div class="stat-card__value" data-counter="98" data-counter-suffix="%">0</div><div class="stat-card__label">Client satisfaction</div></div>
+            <div class="stat-card"><div class="stat-card__value" data-counter="60" data-counter-suffix="+">0</div><div class="stat-card__label">Countries reached</div></div>
+            <div class="stat-card"><div class="stat-card__value" data-counter="18" data-counter-suffix="+">0</div><div class="stat-card__label">Years in business</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface-alt timeline-section">
+        <div class="container-t container-t-xl">
+          <div class="split">
+            <div data-animate="fade-up">
+              <span class="text-eyebrow">Our Journey</span>
+              <h2 class="h2" style="margin-top:var(--space-3);">A decade of steady growth</h2>
+              <p class="text-muted">From a two-person studio to a team trusted by companies around the world.</p>
+            </div>
+            <div class="timeline-t" data-animate="fade-in" data-animate-delay="0.1">
+              <div class="timeline-t__item"><span class="timeline-t__dot"></span><div class="timeline-t__date">2016</div><h5 class="timeline-t__title">Founded in a co-working space</h5><p class="timeline-t__text">Started with three clients and a shared laptop budget.</p></div>
+              <div class="timeline-t__item"><span class="timeline-t__dot"></span><div class="timeline-t__date">2019</div><h5 class="timeline-t__title">Opened our first studio</h5><p class="timeline-t__text">Grew to a 12-person team across design and engineering.</p></div>
+              <div class="timeline-t__item"><span class="timeline-t__dot"></span><div class="timeline-t__date">2023</div><h5 class="timeline-t__title">Crossed 2,000 clients</h5><p class="timeline-t__text">Launched our partner program for agencies reselling Aurora.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container-t container-t-xl">
+          <div class="section-header section-header--row" data-animate="fade-up">
+            <div><span class="text-eyebrow">Meet The Team</span><h2 class="section-header__title h2">The people behind Aurora</h2></div>
+            <a href="team.html" class="btn-t btn-t--outline">View Full Team <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="features-grid" data-animate="stagger" data-animate-target=".team-card">
+            <div class="card-t card-t--hover team-card">
+              <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&amp;q=80" alt="Maya Patel"></div>
+              <h4 class="team-card__name">Maya Patel</h4><div class="team-card__role">Founder &amp; Creative Director</div>
+              <div class="team-card__social"><a href="#" class="btn-icon btn-icon--sm" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div>
+            </div>
+            <div class="card-t card-t--hover team-card">
+              <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&amp;q=80" alt="James Whitfield"></div>
+              <h4 class="team-card__name">James Whitfield</h4><div class="team-card__role">Managing Partner</div>
+              <div class="team-card__social"><a href="#" class="btn-icon btn-icon--sm" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div>
+            </div>
+            <div class="card-t card-t--hover team-card">
+              <div class="team-card__photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&amp;q=80" alt="Sara Lindqvist"></div>
+              <h4 class="team-card__name">Sara Lindqvist</h4><div class="team-card__role">Head of Design</div>
+              <div class="team-card__social"><a href="#" class="btn-icon btn-icon--sm" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface-alt">
+        <div class="container-t container-t-xl">
+          <div class="cta-section" data-animate="scale-in">
+            <div class="cta-section__content">
+              <h2 class="cta-section__title h2">Want to work with us?</h2>
+              <p class="cta-section__text">We're always looking for great people — see what's open.</p>
+              <div class="cta-section__actions"><a href="careers.html" class="btn-t btn-t--white btn-t--lg">View Open Roles</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+</main>
+
+    <!-- ============================ FOOTER ==================================== -->
+    <footer class="site-footer">
+      <div class="container-t container-t-xl">
+        <div class="site-footer__top">
+          <div class="site-footer__brand-col">
+            <span class="site-footer__brand">Aurora</span>
+            <p class="site-footer__about">
+              A premium, multi-purpose website theme for corporate, SaaS,
+              startup, and agency teams who want a polished web presence
+              without starting from a blank canvas.
+            </p>
+            <ul class="social-icons-t">
+              <li><a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a></li>
+              <li><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></li>
+              <li><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+              <li><a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+            </ul>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Quick Links</div>
+            <div class="footer-widget-t__links">
+              <a href="about.html">About Us</a>
+              <a href="services.html">Services</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="pricing.html">Pricing</a>
+              <a href="contact.html">Contact</a>
+            </div>
+          </div>
+
+          <div class="footer-widget-t">
+            <div class="footer-widget-t__title">Resources</div>
+            <div class="footer-widget-t__links">
+              <a href="blog.html">Blog</a>
+              <a href="faq.html">FAQ</a>
+              <a href="case-studies.html">Case Studies</a>
+              <a href="careers.html">Careers</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <div class="site-footer__newsletter-col">
+            <div class="footer-widget-t__title">Stay in the loop</div>
+            <p class="site-footer__about" style="margin-bottom: var(--space-4);">
+              Product updates and articles, at most twice a month.
+            </p>
+            <form class="newsletter-form-t" data-validate>
+              <input type="email" name="email" placeholder="you@company.com" data-rules="required|email" aria-label="Email address" />
+              <button type="submit" class="btn-t btn-t--gradient">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© <span id="footerYear"></span> Aurora. All rights reserved.</span>
+          <div class="site-footer__legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms &amp; Conditions</a>
+            <a href="cookie-policy.html">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================ GLOBAL OVERLAYS ============================= -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <div class="cookie-banner-t" id="cookieBanner">
+    <div class="cookie-banner-t__title">We use cookies</div>
+    <p class="cookie-banner-t__text">
+      We use cookies to improve your experience. Read our
+      <a href="cookie-policy.html" class="link-underline">Cookie Policy</a>.
+    </p>
+    <div class="cookie-banner-t__actions">
+      <button class="btn-t btn-t--primary btn-t--sm" data-cookie-accept>Accept</button>
+      <button class="btn-t btn-t--outline btn-t--sm" data-cookie-decline>Decline</button>
+    </div>
+  </div>
+
+  <!-- ============================ VENDOR JS (defer, in dependency order) === -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <!-- ============================ THEME JS (defer, dependency order) ======= -->
+  <script src="assets/js/utilities.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+
+  <!-- Lucide icons: render any <i data-lucide="..."></i> markup once the
+       library script has executed. -->
+  <script>
+    window.addEventListener("load", function () {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
